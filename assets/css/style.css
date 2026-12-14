@@ -112,7 +112,7 @@ nav {
 
 /* --- Hero Section (Home) --- */
 .hero {
-  padding: 156px 32px 256px;
+  padding: 156px 32px 128px; /* was 256px; the work header now does the separating */
   max-width: var(--max-width);
   margin: 0 auto;
 }
@@ -250,6 +250,48 @@ button.btn { border: none; }
   text-decoration: none;
 }
 
+
+/* --- Work header (Home): separates hero from projects ---
+   Centered glass pill between two accent rules */
+.work-header {
+  max-width: var(--max-width);
+  margin: 0 auto 64px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.work-header::before,
+.work-header::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: #d1d5db; /* light gray */
+}
+.work-header h2 {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #565d6b; /* mid gray, 5.3:1 on the pill fill (passes WCAG AA) */
+  line-height: 1.2;
+  /* All-caps text has no descenders, so equal padding looks bottom-heavy.
+     Fallback: 1px less padding at the bottom. */
+  padding: 6px 20px 5px;
+  border: 2px solid #d1d5db; /* matches the rules on either side */
+  border-radius: 99px;
+  background: var(--border); /* subtle gray, #e5e7eb */
+  box-shadow: var(--btn-highlight), var(--btn-shadow);
+  cursor: default; /* a label, not a button */
+}
+/* Where supported, trim the line box to the capital letters for exact centering */
+@supports (text-box: trim-both cap alphabetic) {
+  .work-header h2 {
+    text-box: trim-both cap alphabetic;
+    padding: 9px 20px;
+  }
+}
 
 /* --- Contact Section (Home) --- */
 .contact-section {
