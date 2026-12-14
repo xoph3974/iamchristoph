@@ -22,7 +22,7 @@
   --white: #ffffff;
   --border: #e5e7eb;
   --card-bg: ##F6F8F9;
-  --heading-font: 'Nunito', sans-serif;
+  --heading-font: 'Nunito', 'SF Pro Rounded', sans-serif;
   --body-font: 'Nunito', 'SF Pro Rounded', sans-serif;
   --max-width: 1280px;
   --section-gap: 124px;
@@ -709,14 +709,10 @@ footer a { color: var(--blue); }
 /* --- Image layouts in case studies --- */
 img { max-width: 100%; }
 img.wide { 
-  box-shadow: none; 
-  width: 100vw;
+  box-shadow: none;
+  max-width: calc(100% + 64px);
   position: relative;
-  left: 50%;
-  right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
-  max-width: none; 
+  left: -32px;
   object-fit: cover;
 }
 img.shadow { box-shadow: 0 4px 24px rgba(0,0,0,0.2); }
