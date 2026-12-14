@@ -15,7 +15,7 @@
   --bg: #f0f0f0aa;
   --white: #ffffff;
   --border: #e5e7eb;
-  --card-bg: #f6f8f9;
+  --card-bg: ##F6F8F9;
   --heading-font: 'Nunito', sans-serif;
   --body-font: 'Nunito', 'SF Pro Rounded', sans-serif;
   --max-width: 1280px;
@@ -26,7 +26,7 @@
 /* --- Reset & Base --- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 
 body {
   font-family: var(--body-font);
@@ -718,6 +718,8 @@ img + .case-section {
 .two-col-text-img ul:last-child, .two-col-text-img ol:last-child { margin-bottom: 0; }
 .two-col-text-img + .two-col-text-img, .img-grid + .two-col-text-img { margin-top: var(--section-gap)}
 .section-label + .two-col-text-img { margin-top: 16px; }
+.two-col-text-img .stats-row, .two-col-text-img .stat-item { height: auto; }
+.two-col-text-img .stats-row { margin: 32px 0 24px; }
 
 
 /* --- Responsive --- */
