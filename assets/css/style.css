@@ -576,13 +576,11 @@ footer a { color: var(--blue); }
 }
 .case-section h2 {
   font-size: 1.6rem;
-  color: var(--text);
   margin-bottom: 16px;
 }
 .case-section h3 {
   font-size: 1.25rem;
   margin-bottom: 12px;
-  color: var(--text);
 }
 .case-section p {
   color: var(--text);

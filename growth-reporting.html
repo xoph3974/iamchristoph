@@ -100,7 +100,6 @@
           <p>Klaviyo, a marketing platform for consumer brands, tells marketers to build audiences with segments, not static lists. Segments update on their own, so they reflect who you can actually reach. But lists had growth reporting, and segments didn't.</p>
           <p>So marketers asked support. Support fielded a steady stream of tickets asking how to track segment growth, and the answer was usually a workaround. It became the #1 reporting feature request.</p>
         </div>
-        <!-- ASSET: customer quote as an image, attributed only as "Klaviyo customer" (no name or account details) -->
         <img src="assets/images/growth-reporting/img-02.png" alt="Klaviyo user quote: Considering Klaviyo is heavily (and rightly) skewed towards using segments over lists, not being able to report on segment growth seems a little crazy to me." loading="lazy" />
       </div>
     </div>
@@ -120,7 +119,6 @@
           </ul>
           <p>The requests were broad. We grouped the metrics people wanted into five families: message engagement, revenue, conversion, predictive and catalog. Underneath all of them sat one simpler question: is this audience growing or shrinking, and why?</p>
         </div>
-        <!-- ASSET: draft diagram from the doc; restyle to match the site before publishing -->
         <img class="zoom" src="assets/images/growth-reporting/img-03.gif" alt="Diagram: five requested metric families all trace back to one question, is this audience growing or shrinking, and why" loading="lazy" />
       </div>
     </div>
@@ -136,7 +134,6 @@
           <p>Engineering and data science worked out how to start capturing it. That architecture was their call. What mattered for design was the consequence: we would start collecting segment history while design continued, and the report would launch without waiting on a full backfill.</p>
           <p>That meant every segment that existed before launch would have partial history. And every new segment would start from the day it was created.</p>
         </div>
-        <!-- ASSET: draft diagram from the doc; restyle to match the site before publishing -->
         <img class="zoom" src="assets/images/growth-reporting/img-04.gif" alt="Diagram: account-level and profile-level metrics could not feed the report, so new segment history was collected" loading="lazy" />
       </div>
     </div>
@@ -150,10 +147,10 @@
           <p>A growth report with gaps in it is a trust problem. If a line chart quietly starts at zero, a marketer reads it as &ldquo;my segment exploded overnight.&rdquo; If a table shows blank rows, they assume the product is broken. Either way, they stop believing the numbers.</p>
           <p>So I made the gaps part of the design. I created &ldquo;data starts here&rdquo; markers and icons that work in both places the data shows up: the charts and the details table. Wherever history wasn't available, the report says so, right where you'd look.</p>
         </div>
-        <!-- ASSET: "data starts here" marker on the chart -->
         <img class="zoom zoom-full" src="assets/images/growth-reporting/img-05.gif" alt="Data starts here marker on the segment growth chart" loading="lazy" />
       </div>
       <div class="two-col-text-img">
+        <img class="zoom zoom-full" src="assets/images/growth-reporting/img-06.gif" alt="Data starts here marker in the segment growth details table" loading="lazy" />
         <div>
           <h3>Every way the data could mislead</h3>
           <ul>
@@ -165,8 +162,6 @@
           </ul>
           <p>None of this is glamorous. But it's what makes a report something you can put in front of your boss.</p>
         </div>
-        <!-- ASSET: "data starts here" marker in the details table -->
-        <img class="zoom zoom-full" src="assets/images/growth-reporting/img-06.gif" alt="Data starts here marker in the segment growth details table" loading="lazy" />
       </div>
     </div>
 
@@ -187,10 +182,7 @@
           </ul>
           <p>That last one wasn't mine to ship. The segments team owned that page and had other high-demand work. The PM and I took the test findings to them and made the case. It was a hard sell, but they adopted the change after our launch.</p>
         </div>
-        <div>
-          <!-- ASSET: one before/after pair, prototype vs. final, with callouts for each finding -->
-          <img class="zoom zoom-full" src="assets/images/growth-reporting/img-07.png" alt="Prototype compared with the final design, with testing findings called out" loading="lazy" />
-        </div>
+        <img class="zoom zoom-full" src="assets/images/growth-reporting/img-07.png" alt="Prototype compared with the final design, with testing findings called out" loading="lazy" />
       </div>
     </div>
 
@@ -206,11 +198,9 @@
           <p>Click any period, and you can see the actual profiles added or dropped. That drill-down was my idea. Every participant in discovery and testing wanted to go one level deeper than Klaviyo reports allowed. Seeing who left lets a marketer spot a broken segment definition, or a message that's driving people away.</p>
           <p>Users can export the table to CSV, and star segments to track them on their dashboard.</p>
         </div>
-        <!-- ASSET: final segment growth report, daily view -->
         <img class="zoom" src="assets/images/growth-reporting/img-08.png" alt="Segment growth report, daily view" loading="lazy" />
       </div>
       <div class="img-grid img-grid-3 gallery">
-        <!-- ASSET: drill-down to profiles added and dropped -->
         <img class="zoom" src="assets/images/growth-reporting/img-09.png" />
         <img class="zoom" src="assets/images/growth-reporting/img-10.png" />
         <img class="zoom" src="assets/images/growth-reporting/img-11.png" />
@@ -222,14 +212,13 @@
 
     <div class="case-section">
       <div class="two-col-text-img">
+        <img class="zoom zoom-full" src="assets/images/growth-reporting/img-15.png" alt="Subscriber growth report with stacked email, SMS and WhatsApp sections" loading="lazy" />
         <div>
           <h2>Subscriber growth</h2>
           <p>Subscriber growth came next. It reused some of the data pipelines we built for segments, but it needed a brand-new UI. Segment growth covers the profiles that match one segment. Subscriber growth covers every email, SMS and WhatsApp subscriber in the account, plus where they come from and why they leave.</p>
           <p>The big layout question was tabs or one page. Because the report is almost all charts, I stacked the three channels as sections on one page, so a marketer can scroll from email to SMS without losing context. Opt-in sources and exclusion sources sit in secondary tabs inside each channel. They matter most when you're diagnosing a problem, so they're one click away, not in the way.</p>
           <p>Subscriber growth got its own acceptance testing, since its experience went beyond what we'd learned from segments.</p>
         </div>
-        <!-- ASSET: final subscriber growth screens, showing the stacked channel sections and the source tabs -->
-        <img class="zoom zoom-full" src="assets/images/growth-reporting/img-15.png" alt="Subscriber growth report with stacked email, SMS and WhatsApp sections" loading="lazy" />
       </div>
     </div>
 
@@ -245,21 +234,18 @@
           </ul>
           <p>I designed them; the data viz designer built them into the system for every team to use.</p>
         </div>
-        <!-- ASSET: popover and marker specs, and the trend arrow pattern in both states -->
         <img class="zoom" src="assets/images/growth-reporting/img-16.png" alt="Chart popover, chart marker and trend arrow specs" loading="lazy" />
       </div>
     </div>
 
     <div class="case-section">
       <div class="two-col-text-img">
+        <img class="zoom" src="assets/images/growth-reporting/img-17.png" alt="Dashboard cards and launch banners" />
         <div>
           <h2>Dashboards and launch</h2>
           <p>I designed dashboard cards for both reports. Each reuses its report's summary visuals and links straight into the full report.</p>
           <p>To get people using the reports, I designed the announcement banners and in-app pop-ups using current design system components. I also partnered with content designers on the help docs and supplied all of their screenshots.</p>
           <p>Through build, I delivered final specs and assets and worked with engineers through QA, reviewing every screen before launch to make sure what shipped matched the design.</p>
-        </div>
-        <div>
-          <img class="zoom" src="assets/images/growth-reporting/img-17.png" alt="Dashboard cards and launch banners" />
         </div>
       </div>
       <div class="img-grid img-grid-3 gallery">
