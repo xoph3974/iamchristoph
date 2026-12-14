@@ -10,6 +10,12 @@
 :root {
   --blue: #5977B7;
   --blue-dark: #3d5a98;
+  /* Accent states. Derived from --blue, so a page that overrides only --blue
+     gets matching hover/pressed/tint colors. Override any of these per page
+     when the auto-derived shade isn't right for that brand. */
+  --blue-hover: color-mix(in srgb, var(--blue) 85%, black);
+  --blue-pressed: color-mix(in srgb, var(--blue) 70%, black);
+  --blue-tint: color-mix(in srgb, var(--blue) 10%, white);
   --text: #353738;
   --text-light: #6b7280;
   --bg: #f0f0f0aa;
@@ -106,7 +112,7 @@ nav {
 
 /* --- Hero Section (Home) --- */
 .hero {
-  padding: 156px 32px;
+  padding: 156px 32px 256px;
   max-width: var(--max-width);
   margin: 0 auto;
 }
@@ -163,7 +169,7 @@ nav {
 }
 button.btn { border: none; }
 .btn-primary { background: var(--blue); color: white; }
-.btn-primary:hover { background: var(--blue-dark); color: white; text-decoration: none; }
+.btn-primary:hover { background: var(--blue-hover); color: white; text-decoration: none; }
 .btn-secondary {
   border: 1px solid var(--text);
   color: var(--text);
@@ -304,7 +310,7 @@ button.btn { border: none; }
   font-family: var(--heading-font);
   font-size: 0.9rem;
   font-weight: 700;
-  line-height: normal;
+  line-height: 1.7; /* match .btn, which inherits 1.7 from body */
   letter-spacing: normal;
   text-transform: none;
   text-decoration: none;
@@ -632,7 +638,7 @@ footer a { color: var(--blue); }
 /* --- Highlight box --- */
 .highlight-box {
   position: relative;
-  background: #e8f4ff;
+  background: var(--blue-tint);
   border-left: 8px solid var(--blue);
   padding: 20px 24px 20px 64px; /* room for the icon on the left */
   border-radius: 0 8px 8px 0;
@@ -903,5 +909,124 @@ div.zoomjs-counter {
   div.zoomjs-overlay,
   img.zoomjs-overlay-img {
     transition: none;
+  }
+}
+
+/* ============================================
+   Button polish: soft shadow, frosted glass,
+   hover lift and pressed state
+   ============================================ */
+:root {
+  --btn-shadow:
+    0 1px 2px rgb(42 42 42 / 0.08),
+    0 4px 12px -2px rgb(42 42 42 / 0.12);
+  --btn-shadow-hover:
+    0 2px 4px rgb(42 42 42 / 0.08),
+    0 10px 24px -6px rgb(42 42 42 / 0.22);
+  --btn-shadow-active:
+    0 1px 2px rgb(42 42 42 / 0.10),
+    inset 0 2px 4px rgb(0 0 0 / 0.18);
+  /* top-edge highlight that sells the glass */
+  --btn-highlight: inset 0 1px 0 rgb(255 255 255 / 0.55);
+  --btn-ease: cubic-bezier(0.34, 1.4, 0.64, 1); /* slight overshoot */
+}
+
+.btn,
+.more-work-links a,
+.cx-contact .cx-btn {
+  position: relative;
+  transform: translateZ(0); /* crisp text while scaling */
+  box-shadow: var(--btn-highlight), var(--btn-shadow);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+  transition:
+    transform 0.2s var(--btn-ease),
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* Glass fills */
+.btn-secondary {
+  background: rgb(255 255 255 / 0.6);
+  border-color: rgb(53 55 56 / 0.85);
+}
+.btn-primary {
+  background: color-mix(in srgb, var(--blue) 90%, transparent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), var(--btn-shadow);
+}
+/* "See more of my work" links keep their blue outline */
+.more-work-links a {
+  display: inline-block;
+  background: rgb(255 255 255 / 0.6);
+}
+
+/* Contact buttons sit on the dark band: frosted white glass */
+.cx-contact .cx-btn {
+  background: rgb(255 255 255 / 0.12);
+  border-color: rgb(255 255 255 / 0.35);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 4px 14px -4px rgb(0 0 0 / 0.45);
+}
+
+/* Hover: lift and grow */
+.btn:hover,
+.more-work-links a:hover,
+.project-card:hover .project-link,
+.cx-contact .cx-btn:hover {
+  transform: translateY(-1px) scale(1.05);
+  /* softer top highlight than at rest so the top edge stays crisp */
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.15), var(--btn-shadow-hover);
+}
+.btn-secondary:hover,
+.more-work-links a:hover,
+.project-card:hover .project-link {
+  background: var(--blue);
+  /* a darker edge keeps the outline visible, so the button doesn't read as shrinking */
+  border-color: var(--blue-hover);
+}
+.btn-primary:hover { background: color-mix(in srgb, var(--blue-hover) 95%, transparent); }
+.cx-contact .cx-btn:hover {
+  background: var(--blue);
+  border-color: var(--blue-hover);
+}
+
+/* Pressed: sink back below resting size, shadow goes inside */
+.btn:active,
+.more-work-links a:active,
+.project-card:active .project-link,
+.cx-contact .cx-btn:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: var(--btn-shadow-active);
+  background: var(--blue-pressed);
+  border-color: var(--blue-pressed);
+  color: #fff;
+  transition-duration: 0.06s;
+}
+
+/* Focus: keep a clear ring that sits outside the shadow */
+.btn:focus-visible,
+.more-work-links a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+.project-card:focus-visible .project-link {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .more-work-links a,
+  .project-link,
+  .cx-contact .cx-btn {
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .btn:hover, .btn:active,
+  .more-work-links a:hover, .more-work-links a:active,
+  .project-card:hover .project-link, .project-card:active .project-link,
+  .cx-contact .cx-btn:hover, .cx-contact .cx-btn:active {
+    transform: none;
   }
 }
