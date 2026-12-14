@@ -392,6 +392,10 @@ footer a { color: var(--blue); }
   height: 200px;
   border-radius: 16px;
   object-fit: cover;
+  /* drop-shadow (not box-shadow) follows the photo's round transparent edge */
+  filter:
+    drop-shadow(0 2px 4px rgb(42 42 42 / 0.10))
+    drop-shadow(0 12px 24px rgb(42 42 42 / 0.18));
 }
 .about-content h1 {
   font-size: clamp(2rem, 4vw, 3rem);
